@@ -34,6 +34,7 @@ def main() -> None:
     registry.register(container.event_skill())
     registry.register(container.gacha_skill())
     registry.register(container.attendance_skill())
+    registry.register(container.github_mention_skill())
 
     # Get the unique bot instance (Singleton) from Container
     bot = container.discord_bot()

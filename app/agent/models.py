@@ -24,6 +24,14 @@ class AgentRequest(BaseModel):
     discord_interaction: Any | None = Field(
         None, description="discord.Interaction object"
     )
+    forced_function_name: str | None = Field(
+        None,
+        description="Optional function declaration name to force Gemini to call",
+    )
+    metadata: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Additional structured metadata passed to skills",
+    )
 
 
 class SkillContext(BaseModel):
@@ -54,6 +62,10 @@ class SkillContext(BaseModel):
     discord_guild: Any | None = None
     discord_member: Any | None = None
     discord_interaction: Any | None = None
+    metadata: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Additional structured metadata forwarded from AgentRequest",
+    )
 
 
 class SkillResult(BaseModel):

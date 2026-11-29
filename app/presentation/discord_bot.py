@@ -647,6 +647,7 @@ class MusicBot(commands.Bot):
         gacha_service: Any,
         pomodoro_service: Any,
         attendance_service: Any = None,
+        github_notification_service: Any = None,
         *args,
         **kwargs,
     ) -> None:
@@ -661,6 +662,8 @@ class MusicBot(commands.Bot):
             gacha_service (Any): Pokemon gacha service.
             pomodoro_service (Any): Pomodoro focus timer service.
             attendance_service (Any): Optional attendance service. Defaults to None.
+            github_notification_service (Any): Optional GitHub mention notification service.
+                Defaults to None.
             *args: Variable length argument list.
             **kwargs: Arbitrary keyword arguments.
         """
@@ -678,6 +681,7 @@ class MusicBot(commands.Bot):
         self.gacha_service = gacha_service
         self.pomodoro_service = pomodoro_service
         self.attendance_service = attendance_service
+        self.github_notification_service = github_notification_service
         self.managers = {}
 
     def get_manager(self, guild_id: int) -> GuildMusicManager:
@@ -708,6 +712,10 @@ class MusicBot(commands.Bot):
         from app.presentation.gacha_cog import GachaCog
 
         await self.add_cog(GachaCog(self))
+        # Register GitHub log mention Cog
+        from app.presentation.github_cog import GithubLogCog
+
+        await self.add_cog(GithubLogCog(self))
         # Sync slash commands
         await self.tree.sync()
         logger.info("Slash commands synced successfully.")
