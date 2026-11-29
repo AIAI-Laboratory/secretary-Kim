@@ -74,6 +74,13 @@ class KimAgent:
             # Embed tools in configuration if any
             if tools:
                 config.tools = [types.Tool(function_declarations=tools)]
+                if request.forced_function_name:
+                    config.tool_config = types.ToolConfig(
+                        function_calling_config=types.FunctionCallingConfig(
+                            mode="ANY",
+                            allowed_function_names=[request.forced_function_name],
+                        )
+                    )
 
             # Call Gemini API asynchronously
             response = await self.client.aio.models.generate_content(

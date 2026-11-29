@@ -77,6 +77,7 @@ class ContextEngine:
             discord_guild=request.discord_guild,
             discord_member=request.discord_member,
             discord_interaction=request.discord_interaction,
+            metadata=request.metadata,
         )
 
     def build_system_instruction(self, skill_descriptions: str) -> str:
